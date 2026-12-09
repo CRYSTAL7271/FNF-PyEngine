@@ -15,7 +15,11 @@ def main():
     print(
         "Welcome to chart converter from Psych Engine to PyEngine.\nTo start with, you need to add all the players, from 1 to the maximum in the chart."
     )
-    data = data["song"]
+    datatest = data["song"]
+    if isinstance(datatest, str):
+        datatest = None
+    else:
+        data = datatest
     data["speed"] = data["speed"] * 1.5
     sections = data["notes"]
     s = input("set arrow type > ")
