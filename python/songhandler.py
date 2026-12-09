@@ -29,6 +29,7 @@ class ChartHandler:
         found = False
         songname = songname.lower()
         for f in os.listdir("assets//songs"):
+            f = f.lower()
             if f == songname:
                 found = True
                 break
@@ -47,20 +48,21 @@ class ChartHandler:
             return None
         found = False
         for song in os.listdir("assets//songs"):
-            LogHandler.printLog(f"Checking: assets//songs//{song}")
-            if found:
-                break
-            for difficulty in os.listdir(f"assets//songs//{song}//data"):
-                LogHandler.printLog(
-                    f"Checking: assets//songs//{song}//data//{difficulty}"
-                )
-                if difficulty == fn:
-                    LogHandler.printLog(
-                        f"Found requested difficulty and chart: {difficulty}"
-                    )
-                    found = True
-                    fsong = song
+            if os.path.isdir(f"assets//songs//{song}"):
+                LogHandler.printLog(f"Checking: assets//songs//{song}")
+                if found:
                     break
+                for difficulty in os.listdir(f"assets//songs//{song}//data"):
+                    LogHandler.printLog(
+                        f"Checking: assets//songs//{song}//data//{difficulty}"
+                    )
+                    if difficulty == fn:
+                        LogHandler.printLog(
+                            f"Found requested difficulty and chart: {difficulty}"
+                        )
+                        found = True
+                        fsong = song
+                        break
 
         if not found:
             LogHandler.printWarning(
