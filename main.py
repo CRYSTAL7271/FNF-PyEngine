@@ -458,7 +458,8 @@ class Main:
         Properties.song_difficulty = difficulty
         Properties.current_chart = ChartHandler.loadChart(
             f"{songname.lower()}-{difficulty.lower()}.json"
-        )["song"]
+        )
+        Properties.current_chart = Properties.current_chart["song"]
         stage = Properties.current_chart["stage"]
         # self.loadStage(stage) still not completed
         songdir = ChartHandler.getSongDirectory(songname)
@@ -466,26 +467,26 @@ class Main:
         Properties.opponent_song_part = None
         # Properties.instrumental_song_part = None
         Properties.voices_song_part = None
-        Properties.isSeperatedVoices = True
+        Properties.isSeperatedVoices = False
         for f in os.listdir(songdir):
             if ChartHandler.canBePlayed(f):
                 try:
                     if f.split(".")[0] == "Inst":
                         pg.mixer.music.load(os.path.join(songdir, f))
                     if f.split(".")[0] == "Voices":
-                        Properties.isSeperatedVoices = False
+                        
                         Properties.voices_song_part = pg.mixer.Sound(
                             os.path.join(songdir, f)
                         )
 
-                    elif f.split("-")[1].split(".")[0] == "Player":
-                        if Properties.isSeperatedVoices:
+                        if f.split("-")[1].split(".")[0] == "Player":
+                            Properties.isSeperatedVoices = True
                             Properties.player_song_part = pg.mixer.Sound(
                                 os.path.join(songdir, f)
                             )
 
-                    elif f.split("-")[1].split(".")[0] == "Opponent":
-                        if Properties.isSeperatedVoices:
+                        if f.split("-")[1].split(".")[0] == "Opponent":
+                            #Properties.isSeperatedVoices = True
                             Properties.opponent_song_part = pg.mixer.Sound(
                                 os.path.join(songdir, f)
                             )
